@@ -59,6 +59,7 @@ export const getQuestionsController = async (req, res, next) => {
   }
 };
 
+// Handles semantic question search requests, applies default search parameters
 export const searchQuestionsSemanticController = async (req, res, next) => {
   try {
     const result = await searchQuestionsSemanticService({
