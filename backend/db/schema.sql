@@ -132,3 +132,8 @@ CREATE TABLE `document_chunk_vectors` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+-- Add profile picture URL and account status tracking columns to the users table
+ALTER TABLE users
+ADD COLUMN avatar_url VARCHAR(255) NULL COMMENT 'URL path to the user profile picture',
+ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1 COMMENT 'Account status: 1 = active, 0 = deactivated or suspended';
