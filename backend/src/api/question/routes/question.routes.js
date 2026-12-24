@@ -38,6 +38,7 @@ router.post(
 );
 
 /**
+ * 
  * @route GET /api/questions
  * @desc Get questions with optional search filtering
  * @access Private
@@ -102,12 +103,11 @@ router.delete(
  * @access Private
  */
 router.post(
-  '/:questionHash/answer-fit',
+  "/:questionHash/answer-fit",
   authenticateUser,
   assessAnswerAgainstQuestionValidation,
   assessAnswerAgainstQuestionController,
 );
-
 
 /**
  * @route POST /api/questions/draft-coach
@@ -115,12 +115,11 @@ router.post(
  * @access Private
  */
 router.post(
-  '/draft-coach',
+  "/draft-coach",
   authenticateUser,
   generateQuestionDraftCoachValidation,
   generateQuestionDraftCoachController,
 );
-
 
 /**
  * @route GET /api/questions/:questionHash/similar
