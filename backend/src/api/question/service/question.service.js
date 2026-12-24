@@ -275,6 +275,9 @@ export const getSingleQuestionService = async ({ questionHash }) => {
 
 /**
  * Performs semantic search on questions using vector similarity.
+ * Processes semantic question searches by normalizing the query,
+ * applying vector search configurations, retrieving similar questions,
+ * and returning results with relevant search metadata.
  * @param {Object} params - Search parameters
  * @param {string} params.query - The search query text
  * @param {number} [params.k=5] - Maximum number of similar questions to return
