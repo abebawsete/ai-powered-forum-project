@@ -2,7 +2,6 @@ import { StatusCodes } from "http-status-codes";
 import { loginService, registerService } from "../service/auth.service.js";
 /**
  * Handles user registration requests.
- *
  * @param {import('express').Request} req - The Express request object.
  * @param {import('express').Response} res - The Express response object.
  * @param {import('express').NextFunction} next - The Express next function.
