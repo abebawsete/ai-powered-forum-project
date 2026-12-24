@@ -44,7 +44,7 @@ export const getQuestionsController = async (req, res, next) => {
     const filters = {
       search: req.query.search,
       mine: req.query.mine,
-      userId: req.user.id, // Pass the authenticated user's ID
+      userId: req.user.id, // Gets the unique ID of the person currently logged in.
     };
 
     const result = await getQuestionsService(filters);
