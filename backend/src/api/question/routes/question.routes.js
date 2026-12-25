@@ -100,7 +100,7 @@ router.delete(
 
 /**
  * @route POST /api/questions/:questionHash/answer-fit
- * @desc AI relevance check for an answer draft vs the question
+ * @description Evaluates how relevant an answer draft is to the given question using AI.
  * @access Private
  */
 router.post(
@@ -114,10 +114,6 @@ router.post(
  * @route POST /api/questions/draft-coach
  * @desc AI suggestions for a question draft (title + body)
  * @access Private
- *
- * @middleware authenticateUser - Verifies the user's authentication token/session
- * @middleware generateQuestionDraftCoachValidation - Validates the incoming request payload (title and content)
- * @controller generateQuestionDraftCoachController - Processes the draft and returns AI coaching feedback
  */
 router.post(
   "/draft-coach",
