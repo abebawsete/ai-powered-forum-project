@@ -38,7 +38,7 @@ router.post(
 );
 
 /**
- * 
+ *
  * @route GET /api/questions
  * @desc Get questions with optional search filtering
  * @access Private
@@ -51,7 +51,7 @@ router.get(
 );
 
 /**
- * 
+ *
  * @route GET /api/questions/search
  * @desc Semantic search for questions using vector embeddings based on a text query
  * @access Private
@@ -114,6 +114,10 @@ router.post(
  * @route POST /api/questions/draft-coach
  * @desc AI suggestions for a question draft (title + body)
  * @access Private
+ *
+ * @middleware authenticateUser - Verifies the user's authentication token/session
+ * @middleware generateQuestionDraftCoachValidation - Validates the incoming request payload (title and content)
+ * @controller generateQuestionDraftCoachController - Processes the draft and returns AI coaching feedback
  */
 router.post(
   "/draft-coach",
