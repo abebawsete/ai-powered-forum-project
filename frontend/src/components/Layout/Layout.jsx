@@ -3,6 +3,8 @@ import { useAuth } from "../../contexts/AuthContext";
 import Navbar from "../Navbar/Navbar.jsx";
 import Sidebar from "../Sidebar/Sidebar.jsx";
 import styles from "./Layout.module.css";
+// import { useAccountSettings } from "../../hooks/userManagement/useAccountSettings";
+import { useAccountSettings } from "../hooks/useAccountSettings.js";
 
 /**
  * Authenticated shell: fixed sidebar + scrollable main column + footer.
@@ -10,7 +12,16 @@ import styles from "./Layout.module.css";
  */
 export default function Layout() {
   const location = useLocation();
-  const { user, logout } = useAuth();
+  // const { user, logout } = useAuth();
+  const { user, setUser, refreshUser, logout } = useAuth();
+
+  const {
+    onUploadAvatar,
+    onEditAvatar,
+    onDeleteAvatar,
+    onActivateAccount,
+    onDeactivateAccount,
+  } = useAccountSettings(setUser, refreshUser);
 
   /** Navbar title: keep in sync with routes in `App.jsx`. */
   const getTitle = () => {
@@ -48,6 +59,11 @@ export default function Layout() {
           subtitle={getSubtitle()}
           user={user}
           onLogout={logout}
+          onUploadAvatar={onUploadAvatar} // <-- 3. ADD THESE 5 PROPS
+          onEditAvatar={onEditAvatar}
+          onDeleteAvatar={onDeleteAvatar}
+          onActivateAccount={onActivateAccount}
+          onDeactivateAccount={onDeactivateAccount}
         />
         <main className={styles.layout__main}>
           <div className={styles.layout__mainInner}>

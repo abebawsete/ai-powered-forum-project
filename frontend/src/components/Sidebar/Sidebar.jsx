@@ -16,6 +16,30 @@ const NAV_ITEMS = [
 export default function Sidebar() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const rawAvatar = user?.avatar || user?.avatar_url;
+
+  const apiBaseUrl = (
+    import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_API_URL ||
+    "http://localhost:3777"
+  ).replace(/\/api\/?$/, "");
+
+  const firstName = user?.firstName || user?.first_name || "User";
+  const lastName = user?.lastName || user?.last_name || "";
+
+  const avatarQuery = new URLSearchParams({
+    name: `${firstName} ${lastName}`.trim(),
+    background: "random",
+    size: "128",
+  }).toString();
+
+  const fallbackAvatarUrl = `https://ui-avatars.com/api/?${avatarQuery}`;
+
+  const resolvedAvatarUrl = rawAvatar
+    ? rawAvatar.startsWith("http")
+      ? rawAvatar
+      : `${apiBaseUrl}${rawAvatar.startsWith("/") ? "" : "/"}${rawAvatar}`
+    : fallbackAvatarUrl;
 
   return (
     <aside className={styles.sidebar}>
@@ -90,15 +114,14 @@ export default function Sidebar() {
           <div className={styles.sidebar__profile}>
             <div className={styles.sidebar__avatar}>
               <img
-                src={
-                  user?.avatar ||
-                  `https://ui-avatars.com/api/?name=${
-                    user?.firstName || "User"
-                  }+${user?.lastName || ""}&background=random`
-                }
-                alt={`${user?.firstName} ${user?.lastName}`}
+                src={resolvedAvatarUrl}
+                alt={`${firstName} ${lastName}`}
                 className={styles["sidebar__avatar-image"]}
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = fallbackAvatarUrl;
+                }}
               />
             </div>
             <div className={styles.sidebar__info}>

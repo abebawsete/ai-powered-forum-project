@@ -1,5 +1,5 @@
 /**
- * Navbar.module.css: sticky header, search field, user menu.
+ * Navbar.module.css: sticky header, search field, action bar.
  */
 
 .navbar {
@@ -55,8 +55,6 @@
 
 .navbar__search-icon {
     position: absolute;
-    top: 0;
-    bottom: 0;
     top: 50%;
     transform: translateY(-50%);
     left: 0.75rem;
@@ -127,7 +125,6 @@
 }
 
 .navbar__search-input:focus {
-    /* Handled by global theme.css focus styles */
     background-color: var(--surface);
 }
 
@@ -135,58 +132,6 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
-}
-
-.navbar__notification {
-    position: relative;
-    padding: 0.5rem;
-    color: var(--text-secondary);
-    transition: var(--transition-base);
-    background: none;
-    border: none;
-    cursor: pointer;
-    border-radius: var(--radius-full);
-}
-
-.navbar__notification:hover {
-    color: var(--primary);
-    background-color: var(--primary-light);
-}
-
-.navbar__user {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding-left: var(--spacing-md);
-    border-left: 1px solid var(--border);
-}
-
-.navbar__user-name {
-    font-size: var(--text-sm);
-    font-weight: var(--font-medium);
-    color: var(--text-primary);
-    display: none;
-}
-
-@media (min-width: 1024px) {
-    .navbar__user-name {
-        display: block;
-    }
-}
-
-.navbar__user-avatar {
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--radius-full);
-    background-color: var(--surface-container-high);
-    overflow: hidden;
-    border: 1px solid var(--border);
-}
-
-.navbar__user-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 .navbar__logout {

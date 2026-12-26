@@ -1,76 +1,68 @@
-/**
- * Route map: public pages live outside `Layout`; forum tools use `Layout` + `ProtectedRoute`.
- * Add new `<Route>` entries here, then wire navigation in `Sidebar.jsx` and
- * `Layout.jsx` (`getTitle` / `getSubtitle`) so the shell stays in sync.
- */
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider } from './contexts/AuthContext';
-import Layout from './components/Layout/Layout';
-import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
-import Auth from './pages/Auth/Auth';
-import Dashboard from './pages/Dashboard/Dashboard';
-import Landing from './pages/Landing/Landing';
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import { AuthProvider } from "./contexts/AuthContext";
+
+import Layout from "./components/Layout/Layout";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+
+import Auth from "./pages/Auth/Auth";
+import Landing from "./pages/Landing/Landing";
+
+import Dashboard from "./pages/Dashboard/Dashboard";
+import PostQuestion from "./pages/PostQuestion/PostQuestion";
+import QuestionDetail from "./pages/QuestionDetail/QuestionDetail";
+import MyQuestions from "./pages/MyQuestions/MyQuestions";
+import RagDocuments from "./pages/RagDocuments/RagDocuments";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <AuthProvider>
         <Routes>
-          {/* Public routes */}
-          <Route path='/' element={<Landing />} />
-          <Route path='/auth' element={<Auth />} />
+          {/* Public Routes */}
+          <Route path="/" element={<Landing />} />
+          <Route path="/auth" element={<Auth />} />
 
-          {/* Protected routes with Layout */}
-          <Route element={<Layout />}>
+          {/* Protected Routes */}
+          <Route
+            element={
+              <ProtectedRoute>
+                <Layout />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="/dashboard" element={<Dashboard />} />
+
+            {/* New Question Form */}
+            <Route path="/questions/ask" element={<PostQuestion />} />
+
+            {/* Alternative New Question URL */}
+            <Route path="/questions/new" element={<PostQuestion />} />
+
+            {/* Question Details */}
             <Route
-              path='/dashboard'
-              element={
-                <ProtectedRoute>
-                  <Dashboard />
-                </ProtectedRoute>
-              }
+              path="/questions/:questionHash"
+              element={<QuestionDetail />}
             />
-            <Route
-              path='/questions/ask'
-              element={
-                <ProtectedRoute>
-                  <h1>Ask a Question Page</h1>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path='/my-questions'
-              element={
-                <ProtectedRoute>
-                  <h1>My Questions Page</h1>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path='/question/:id'
-              element={
-                <ProtectedRoute>
-                  <h1>Question Detail Page</h1>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path='/rag-documents'
-              element={
-                <ProtectedRoute>
-                  <h1>RAG Documents Page</h1>
-                </ProtectedRoute>
-              }
-            />
+
+            {/* My Questions */}
+            <Route path="/my-questions" element={<MyQuestions />} />
+
+            {/* RAG Documents */}
+          <Route path="/rag-documents" element={<RagDocuments />} />
           </Route>
 
-          {/* Catch-all redirect */}
-          <Route path='*' element={<Navigate to='/' replace />} />
+          {/* Catch-all Route */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>
   );
 }
-
 export default App;
