@@ -103,13 +103,6 @@ function MyQuestions() {
                   >
                     <ExternalLink size={18} /> View
                   </button>
-
-                  <button
-                    className={styles.newQuestionBtn}
-                    onClick={() => navigate("/questions/ask")}
-                  >
-                    <PlusCircle size={15} /> New Question
-                  </button>
                 </div>
               </div>
             </div>
