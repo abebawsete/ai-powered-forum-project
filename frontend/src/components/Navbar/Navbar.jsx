@@ -1,17 +1,27 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Search, LogOut, Sparkles } from "lucide-react";
+import AccountSettingsMenu from "./AccountSettingsMenu/AccountSettingsMenu";
 import styles from "./Navbar.module.css";
 
 /**
  * Top bar: page title, debounced text search → `/dashboard?q=…`, optional AI semantic search.
  * Search state is driven by the URL on the dashboard so bookmarks and refresh keep context.
  */
-export default function Navbar({ title, subtitle, user, onLogout }) {
+export default function Navbar({
+  title,
+  subtitle,
+  user,
+  onLogout,
+  onUploadAvatar,
+  onEditAvatar,
+  onDeleteAvatar,
+  onActivateAccount,
+  onDeactivateAccount,
+}) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Initialize searchTerm from URL if we are already on the dashboard
   const [searchTerm, setSearchTerm] = useState(() => {
     const params = new URLSearchParams(location.search);
     return params.get("q") || params.get("semantic") || "";
@@ -28,32 +38,46 @@ export default function Navbar({ title, subtitle, user, onLogout }) {
   }, [location.search, location.pathname]);
 
   // Debounced keyword search: updates `?q=` on the dashboard (500ms quiet period).
+  // Skips navigating to `?q=` if `?semantic=` is already active for the current term.
   useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const activeSemantic = params.get("semantic");
+    const activeKeyword = params.get("q");
+
+    if (activeSemantic && activeSemantic === searchTerm) {
+      return;
+    }
+
     const delayDebounceFn = setTimeout(() => {
-      if (searchTerm.trim() !== "") {
-        navigate(`/dashboard?q=${encodeURIComponent(searchTerm)}`);
+      const trimmed = searchTerm.trim();
+      if (trimmed !== "") {
+        if (activeKeyword !== trimmed || location.pathname !== "/dashboard") {
+          navigate(`/dashboard?q=${encodeURIComponent(trimmed)}`);
+        }
       } else if (
         location.pathname === "/dashboard" &&
-        !new URLSearchParams(location.search).get("semantic")
+        (activeKeyword || activeSemantic)
       ) {
         navigate("/dashboard");
       }
     }, 500);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [searchTerm, navigate, location.pathname]);
+  }, [searchTerm, navigate, location.pathname, location.search]);
 
   const handleSemanticSearch = (e) => {
     e.preventDefault();
-    if (searchTerm.trim().length >= 3) {
-      navigate(`/dashboard?semantic=${encodeURIComponent(searchTerm)}`);
+    const trimmed = searchTerm.trim();
+    if (trimmed.length >= 5) {
+      navigate(`/dashboard?semantic=${encodeURIComponent(trimmed)}`);
     }
   };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    if (searchTerm.trim()) {
-      navigate(`/dashboard?q=${encodeURIComponent(searchTerm)}`);
+    const trimmed = searchTerm.trim();
+    if (trimmed) {
+      navigate(`/dashboard?q=${encodeURIComponent(trimmed)}`);
     }
   };
 
@@ -79,7 +103,7 @@ export default function Navbar({ title, subtitle, user, onLogout }) {
           className={styles["navbar__search-input"]}
           aria-label="Search questions by keyword"
         />
-        {searchTerm.length >= 3 && (
+        {searchTerm.trim().length >= 5 && (
           <button
             type="button"
             onClick={handleSemanticSearch}
@@ -93,23 +117,15 @@ export default function Navbar({ title, subtitle, user, onLogout }) {
       </form>
 
       <div className={styles.navbar__actions}>
-        <div className={styles.navbar__user}>
-          <span className={styles["navbar__user-name"]}>
-            {user ? `${user.firstName} ${user.lastName}` : "Guest"}
-          </span>
-          <div className={styles["navbar__user-avatar"]}>
-            <img
-              src={
-                user?.avatar ||
-                `https://ui-avatars.com/api/?name=${
-                  user?.firstName || "User"
-                }+${user?.lastName || ""}&background=random`
-              }
-              alt="avatar"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-        </div>
+        <AccountSettingsMenu
+          user={user}
+          onUploadAvatar={onUploadAvatar}
+          onEditAvatar={onEditAvatar}
+          onDeleteAvatar={onDeleteAvatar}
+          onActivateAccount={onActivateAccount}
+          onDeactivateAccount={onDeactivateAccount}
+        />
+
         {user && (
           <button
             type="button"

@@ -15,28 +15,19 @@
 
 :root {
   /* Primary colors (Orange-based) */
-  --primary: #f97316;
-  /* Tailwind Orange-500 */
-  --primary-hover: #ea580c;
-  /* Tailwind Orange-600 */
-  --primary-light: #ffedd5;
-  /* Tailwind Orange-100 */
-  --primary-dark: #c2410c;
-  /* Tailwind Orange-700 */
-  --primary-container: #ea580c;
-  /* Tailwind Orange-600 */
+  --primary: #f97316; /* Tailwind Orange-500 */
+  --primary-hover: #ea580c; /* Tailwind Orange-600 */
+  --primary-light: #ffedd5; /* Tailwind Orange-100 */
+  --primary-dark: #c2410c; /* Tailwind Orange-700 */
+  --primary-container: #ea580c; /* Tailwind Orange-600 */
 
   /* Secondary colors */
-  --secondary: #475569;
-  /* Slate-600 */
-  --secondary-hover: #334155;
-  /* Slate-700 */
+  --secondary: #475569; /* Slate-600 */
+  --secondary-hover: #334155; /* Slate-700 */
 
   /* Tertiary colors */
-  --tertiary: #0f172a;
-  /* Slate-900 */
-  --tertiary-container: #1e293b;
-  /* Slate-800 */
+  --tertiary: #0f172a; /* Slate-900 */
+  --tertiary-container: #1e293b; /* Slate-800 */
 
   /* Surface colors */
   --surface: #ffffff;
@@ -46,14 +37,10 @@
   --surface-container-highest: #cbd5e1;
 
   /* Text colors */
-  --text-primary: #0f172a;
-  /* Slate-900 */
-  --text-secondary: #334155;
-  /* Slate-700 (darkened for better contrast) */
-  --text-tertiary: #475569;
-  /* Slate-600 (darkened for better contrast) */
-  --text-placeholder: #94a3b8;
-  /* Slate-400 (dimmed for placeholders) */
+  --text-primary: #0f172a; /* Slate-900 */
+  --text-secondary: #334155; /* Slate-700 (darkened for better contrast) */
+  --text-tertiary: #475569; /* Slate-600 (darkened for better contrast) */
+  --text-placeholder: #94a3b8; /* Slate-400 (dimmed for placeholders) */
   --text-inverse: #ffffff;
 
   /* Border colors */
@@ -195,8 +182,7 @@ textarea:-ms-input-placeholder {
 input::placeholder,
 textarea::placeholder {
   color: var(--text-placeholder);
-  opacity: 0.4;
-  /* Reduced opacity for more dim, gray appearance */
+  opacity: 0.4; /* Reduced opacity for more dim, gray appearance */
 }
 
 /* Global Focus Styles for Inputs and Textareas */
@@ -225,23 +211,18 @@ h6 {
 h1 {
   font-size: var(--text-4xl);
 }
-
 h2 {
   font-size: var(--text-3xl);
 }
-
 h3 {
   font-size: var(--text-2xl);
 }
-
 h4 {
   font-size: var(--text-xl);
 }
-
 h5 {
   font-size: var(--text-lg);
 }
-
 h6 {
   font-size: var(--text-base);
 }
